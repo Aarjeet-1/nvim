@@ -8,19 +8,20 @@ return {
 
 -- kept it cuz might use it if i break the code..
 
- {
-   "mason-org/mason-lspconfig.nvim",
-   config = function()
+    {
+        "mason-org/mason-lspconfig.nvim",
+        config = function()
 
-     require("mason-lspconfig").setup({
-         ensure_installed = { 
-             "lua_ls", 
-             "gopls",
-             "pyright",
-             "ts_ls",
-             "cssls",
-             "html",
-             "tailwindcss"
+            require("mason-lspconfig").setup({
+                ensure_installed = { 
+                    "lua_ls", 
+                    "gopls",
+                    "pyright",
+                    "ts_ls",
+                    "cssls",
+                    "html",
+                    "tailwindcss",
+                    "bashls"
 
 
 }, 
@@ -73,7 +74,9 @@ vim.lsp.config("lua_ls",{
           capabilities=capabilities})
           vim.lsp.config("ts_ls",{
           capabilities=capabilities})
-
+vim.lsp.config("bashls",{
+                capabilities=capabilities
+            })
      vim.lsp.config("zls",{
     capabilities=capabilities})
 
