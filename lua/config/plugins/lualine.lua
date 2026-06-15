@@ -8,12 +8,9 @@
 --
 --
 -- 	end
---
---
---
---
---     }
+---     }
 return {
+    {
 	"nvim-lualine/lualine.nvim",
 	dependencies = { "nvim-tree/nvim-web-devicons",
 
@@ -103,10 +100,16 @@ return {
 						color = { fg = "#ff9e64" },
 					},
 					{ "encoding",},
-					{ "fileformat" },
+					-- { "fileformat" },
 					{ "filetype" },
 				},
 			},
 		})
 	end,
+},
 }
+
+
+
+
+

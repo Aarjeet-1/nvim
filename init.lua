@@ -1,11 +1,12 @@
 vim.opt.clipboard = "unnamedplus"
-
+vim.loader.enable()
 vim.opt.shiftwidth = 4
 vim.opt.softtabstop = 4
 vim.opt.tabstop = 4
 vim.opt.expandtab = true
 
-
+--decrease update time 
+vim.o.updatetime = 250
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 vim.opt.hlsearch = false
@@ -13,6 +14,14 @@ vim.opt.nu = true
 vim.g.have_nerd_font = true
 vim.o.number = true
 vim.o.relativenumber = true
+
+--split screen 
+vim.o.splitright = true
+vim.o.splitbelow = true
+
+
+-- Show which line your cursor is on
+vim.o.cursorline = true
 
 
 vim.opt.termguicolors = true
@@ -65,9 +74,9 @@ vim.api.nvim_create_autocmd('TermOpen', {
 })
 
 
-vim.keymap.set("n", "<space>pv", vim.cmd.Ex)
+--vim.keymap.set("n", "<space>pv", vim.cmd.Ex)
 -- -- to open terminal of nvim
--- vim.keymap.set("n", "<space>tm", vim.cmd.term)
+vim.keymap.set("n", "<space>tm", vim.cmd.term)
 --
 --
 -- vim.keymap.set("n", "<space><space>x", "<cmd>source %<CR>")

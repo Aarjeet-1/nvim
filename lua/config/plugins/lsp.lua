@@ -1,12 +1,12 @@
 return {
-   {
-    "mason-org/mason.nvim",
-    config = function()
-      require("mason").setup()
-    end,
-  },
+    {
+        "mason-org/mason.nvim",
+        config = function()
+            require("mason").setup()
+        end,
+    },
 
--- kept it cuz might use it if i break the code..
+    -- kept it cuz might use it if i break the code..
 
     {
         "mason-org/mason-lspconfig.nvim",
@@ -24,29 +24,28 @@ return {
                     "bashls"
 
 
-}, 
-     })
-   end,
- },
+                }, 
+            })
+        end,
+    },
 
 
-  {
-    "neovim/nvim-lspconfig",
-   dependencies = {
-     "j-hui/fidget.nvim",
-      "stevearc/conform.nvim",
+    {
+        "neovim/nvim-lspconfig",
+        dependencies = {
+            "j-hui/fidget.nvim",
 
-    "hrsh7th/cmp-nvim-lsp",
-   },
-    config = function()
-      require("fidget").setup({})
-vim.api.nvim_create_autocmd('LspAttach', {
-    group = vim.api.nvim_create_augroup("UserLspConfig",{}),
-    callback = function (ev)
-        local opts = {buffer = ev.buf, silent = true}
+            "hrsh7th/cmp-nvim-lsp",
+        },
+   config = function()
+            require("fidget").setup({})
+            vim.api.nvim_create_autocmd('LspAttach', {
+                group = vim.api.nvim_create_augroup("UserLspConfig",{}),
+                callback = function (ev)
+                    local opts = {buffer = ev.buf, silent = true}
 
-    end
-})
+                end
+            })
 
 
 local capabilities = require('cmp_nvim_lsp').default_capabilities()
