@@ -1,0 +1,23 @@
+return {
+  "numToStr/Comment.nvim",
+  event = "VeryLazy",
+  config = function()
+    require("Comment").setup({
+      toggler = {
+        line = "gcc",
+        block = "gbc",
+      },
+      opleader = {
+        line = "gc",
+        block = "gb",
+      },
+      mappings = {
+        extra = {
+          above = "gcO",
+          below = "gco",
+          eol = "gcA",
+        },
+      },
+    })
+  end,
+}
