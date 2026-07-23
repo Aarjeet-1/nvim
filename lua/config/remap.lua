@@ -19,7 +19,7 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 
 ---------------------------------------------------------lsp keymaps----------------------------------------------------------------
-vim.keymap.set("n", "K", vim.lsp.buf.hover, {})  -- Shift +k
+vim.keymap.set("n", "K", vim.lsp.buf.hover, {}) -- Shift +k
 vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {})
 vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {}) --provides some of the code action methods
@@ -66,4 +66,9 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 local gitsigns = require("gitsigns")
 
 -- shows documentation in insert mode
+
 vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, { desc = "Signature Help" })
+
+----------------similar working of alt +up/down arrow in vs-code
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
