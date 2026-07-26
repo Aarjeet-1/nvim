@@ -44,7 +44,14 @@ return {
         group = vim.api.nvim_create_augroup("UserLspConfig", {}),
         callback = function(ev)
           local opts = { buffer = ev.buf, silent = true }
+          vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
+          vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
+          vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
+          vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {})
+          vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "[R]e[n]ame Symbol" })
+          vim.keymap.set("i", "<F2>", vim.lsp.buf.rename, { desc = "Rename Symbol" })
         end
+
       })
 
 
@@ -83,30 +90,28 @@ return {
         capabilities = capabilities })
 
       vim.lsp.config("pyright", { capabilities = capabilities })
-      vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
-      vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
-      vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
-      vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {})
-      vim.lsp.enable("lua_ls")
-      vim.lsp.enable("pyright")
-      vim.lsp.enable("rust-analyzer")
+      local servers = {
+
+        "lua_ls",
+        "gopls",
+        "pyright",
+        "ts_ls",
+        "cssls",
+        "html",
+        "tailwindcss",
+        "bashls",
+        "zls",
+        "rust_analyzer",
+      }
+      for _, server in ipairs(servers) do
+        vim.lsp.enable(server)
+      end
+      -- vim.lsp.enable("lua_ls")
+      -- vim.lsp.enable("pyright")
+      -- vim.lsp.enable("rust-analyzer")
 
 
       vim.lsp.enable("zls")
-      vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-        vim.lsp.handlers.hover,
-        {
-          border = "rounded",
-        }
-      )
-
-      vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(
-        vim.lsp.handlers.signature_help,
-        {
-          border = "rounded",
-        }
-      )
-
       --    vim.keymap.set("n", "[d",vim.diagnostic.goto_next,{})
       --    vim.keymap.set("n", "]d", vim.diagnostic.goto_prev,{})
       -- vim.keymap.set("n", "ca", vim.lsp.buf.code_action,{})
@@ -126,6 +131,8 @@ return {
       })
     end,
   },
+
+
   {
     "folke/lazydev.nvim",
     opts = {}

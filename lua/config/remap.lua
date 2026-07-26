@@ -1,5 +1,7 @@
 -----------------------------------------------treesitterkeymaps--------------------------------------------------------
 local builtin = require 'telescope.builtin'
+local harpoon = require "harpoon"
+local gitsigns = require("gitsigns")
 vim.keymap.set('n', '<leader>sh', builtin.help_tags, { desc = '[S]earch [H]elp' })
 vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = '[S]earch [K]eymaps' })
 vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = '[S]earch [F]iles' })
@@ -19,14 +21,6 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 
 ---------------------------------------------------------lsp keymaps----------------------------------------------------------------
-vim.keymap.set("n", "K", vim.lsp.buf.hover, {}) -- Shift +k
-vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {})
-vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
-vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {}) --provides some of the code action methods
-
-vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "[R]e[n]ame Symbol" })
-vim.keymap.set("i", "<F2>", vim.lsp.buf.rename, { desc = "Rename Symbol" })
-
 -- Rename the variable under your cursor.
 --  Most Language Servers support renaming across files, etc.
 
@@ -37,7 +31,7 @@ vim.keymap.set("i", "<F2>", vim.lsp.buf.rename, { desc = "Rename Symbol" })
 
 
 -------------------------------------------harpoon keymaps---
-local harpoon = require "harpoon"
+
 vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
 vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
 
@@ -63,12 +57,12 @@ vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper win
 
 
 --keybind for gitsigns
-local gitsigns = require("gitsigns")
+
 
 -- shows documentation in insert mode
 
 vim.keymap.set("i", "<C-k>", vim.lsp.buf.signature_help, { desc = "Signature Help" })
 
 ----------------similar working of alt +up/down arrow in vs-code
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("v", "<M-j>", ":m '>+1<CR>gv=gv")
+vim.keymap.set("v", "<M-k>", ":m '<-2<CR>gv=gv")
