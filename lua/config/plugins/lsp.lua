@@ -45,10 +45,33 @@ return {
         callback = function(ev)
           local opts = { buffer = ev.buf, silent = true }
           vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
+
+          vim.keymap.set("i", "<C-k>", function() vim.lsp.buf.signature_help() end, { desc = "Signature Help" })
+
+
+          vim.keymap.set("n", "gO", vim.lsp.buf.declaration, { desc = "Go to declaration" })
+          --
+          -- vim.keymap.set("n", "gd", "<cmd>Telescope lsp_definitions<CR>", { desc = "Show LSP definitions"
+          -- })
+
+
+          opts.desc = "Show buffer diagnostics"
+          -- vim.keymap.set("n", "<leader>D", "<cmd>Telescope diagnostics bufnr=0<CR>", opts)
+          vim.keymap.set("n", "<leader>D", function() require("snacks").picker.diagnostics_buffer() end, opts)
+
+
+          -- opts.desc = "Show line diagnostics"
+          -- vim.keymap.set("n", "df", function() vim.diagnostic.open_float() end, opts)
+
+
           vim.keymap.set("n", "gd", vim.lsp.buf.definition, {})
+
           vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
+
           vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, {})
+
           vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "[R]e[n]ame Symbol" })
+
           vim.keymap.set("i", "<F2>", vim.lsp.buf.rename, { desc = "Rename Symbol" })
         end
 
@@ -65,10 +88,19 @@ return {
             runtime = {
               version = 'LuaJIT',
             },
+            completion = {
+              callSnippet = "Replace",
+            },
             diagnostics = {
               globals = { "vim" },
 
             },
+            workspace = {
+              library = {
+                [vim.fn.expand("$VIMRUNTIME/lua")] = true,
+                [vim.fn.stdpath("config") .. "/lua"] = true,
+              },
+            }
           },
         },
       })
@@ -103,6 +135,15 @@ return {
         "zls",
         "rust_analyzer",
       }
+      vim.lsp.enable({
+        "lua_ls",
+        "gopls",
+        "pyright",
+        "rust_analyzer",
+        "ts_ls"
+      })
+
+
       for _, server in ipairs(servers) do
         vim.lsp.enable(server)
       end
@@ -111,7 +152,7 @@ return {
       -- vim.lsp.enable("rust-analyzer")
 
 
-      vim.lsp.enable("zls")
+      --     vim.lsp.enable("zls")
       --    vim.keymap.set("n", "[d",vim.diagnostic.goto_next,{})
       --    vim.keymap.set("n", "]d", vim.diagnostic.goto_prev,{})
       -- vim.keymap.set("n", "ca", vim.lsp.buf.code_action,{})
