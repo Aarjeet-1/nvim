@@ -1,9 +1,9 @@
 --for neotree
 
-return{
+return {
   'nvim-neo-tree/neo-tree.nvim',
   dependencies = {
-    "nvim-tree/nvim-web-devicons", 
+    "nvim-tree/nvim-web-devicons",
     'nvim-lua/plenary.nvim',
     'MunifTanjim/nui.nvim',
 
@@ -15,9 +15,17 @@ return{
   opts = {
     filesystem = {
       window = {
-	mappings = {
-	  ['\\'] = 'close_window',
-	},
+        mappings = {
+          ['\\'] = 'close_window',
+        },
+        filtered_items = {
+          hide_dotfiles = false,
+          visible = true,
+          hide_gitignored = false,
+
+
+        },
+
       },
     },
   },

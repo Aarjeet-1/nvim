@@ -5,17 +5,17 @@ vim.opt.softtabstop = 4
 vim.opt.tabstop = 4
 vim.opt.expandtab = true
 
---decrease update time 
-vim.o.updatetime = 250
+--decrease update time
+vim.o.updatetime = 100
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
-vim.opt.hlsearch = false
+vim.opt.hlsearch = true
 vim.opt.nu = true
 vim.g.have_nerd_font = true
-vim.o.number = true
+vim.opt.number = true
 vim.o.relativenumber = true
 
---split screen 
+--split screen
 vim.o.splitright = true
 vim.o.splitbelow = true
 
@@ -37,7 +37,8 @@ vim.opt.backup = false
 vim.opt.undofile = true
 
 
-vim.opt.hlsearch = false
+vim.g.UndotreeToggle_SetFocusWhenToggle = 1
+
 vim.opt.incsearch = true
 
 vim.o.splitright = true
@@ -53,30 +54,31 @@ vim.opt.modifiable = true -- allow buffer modification
 
 require("config.lazy")
 require("config.remap")
+
+
+
 vim.api.nvim_create_autocmd('TextYankPost', {
-    desc = 'Highlight when yanking (copying) text',
-    group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-    callback = function()
-        vim.highlight.on_yank()
-    end,
+  desc = 'Highlight when yanking (copying) text',
+  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
+  callback = function()
+    vim.highlight.on_yank()
+  end,
 })
 
 vim.cmd('colorscheme tokyonight')
 
 
 vim.api.nvim_create_autocmd('TermOpen', {
-    group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
-    callback = function()
-        vim.opt.number = false
-        vim.opt.relativenumber = false
-    end,
+  group = vim.api.nvim_create_augroup('custom-term-open', { clear = true }),
+  callback = function()
+    vim.opt.number = false
+    vim.opt.relativenumber = false
+  end,
 
 })
 
-
 --vim.keymap.set("n", "<space>pv", vim.cmd.Ex)
 -- -- to open terminal of nvim
-vim.keymap.set("n", "<space>tm", vim.cmd.term)
 --
 --
 -- vim.keymap.set("n", "<space><space>x", "<cmd>source %<CR>")
@@ -87,5 +89,3 @@ vim.keymap.set("n", "<space>tm", vim.cmd.term)
 -- vim.keymap.set("n", "<space>tm", vim.cmd.term)
 --
 --vim.keymap.set("n", "-", "<cmd>Oil<CR>")
-
-
