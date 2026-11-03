@@ -25,11 +25,11 @@ vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
 --telescope
 -- vim.keymap.set("n", "<space>fd",require('telescope.builtin').find_files)
+local harpoon = require "harpoon"
 --       vim.keymap.set("n", "<space>fh",require('telescope.builtin').help_tags)
 
 
 -------------------------------------------harpoon keymaps---
-local harpoon = require "harpoon"
 
 vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
 vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
